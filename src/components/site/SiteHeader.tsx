@@ -48,10 +48,10 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border/60 bg-background/90 px-6 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="border-t border-border/60 bg-background/90 px-6 py-4 md:hidden mobile-menu">
+          <div className="flex flex-col gap-3 items-center">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="text-sm text-muted-foreground">
+              <Link key={n.to} to={n.to} className="text-sm text-muted-foreground mobile-menu-link w-full text-center" onClick={() => setOpen(false)}>
                 {n.label}
               </Link>
             ))}

@@ -156,31 +156,42 @@
     font-family: var(--font-serif);
   }
 
-  /* Active navigation link styling: animated primary-color underline (no bold) */
-  nav a {
+  /* Active navigation link styling: animated primary-color underline (no bold)
+     Using transform: scaleX for a smoother, more reliable animation and higher specificity
+     (header nav) to avoid Tailwind utility overrides. */
+  header nav a {
     position: relative;
-    padding-bottom: 4px; /* spacing to make room for the underline */
+    padding-bottom: 6px; /* spacing to make room for the thicker underline */
   }
 
-  nav a::after {
+  header nav a::after {
     content: "";
     position: absolute;
     left: 0;
     bottom: 0;
-    height: 2px;
-    width: 0%;
-    background: var(--primary);
-    transition: width 280ms ease;
-    transform-origin: left center;
-    border-radius: 2px;
-  }
-
-  nav a.active::after {
+    height: 6px; /* bolder underline */
     width: 100%;
+    background: var(--primary) !important;
+    transform-origin: left center;
+    transform: scaleX(0);
+    border-radius: 4px;
+    will-change: transform, opacity;
+    pointer-events: none;
+    /* no transition here — animation applied on active */
   }
 
-  nav a.active {
-    font-weight: 400; /* remove bold from active link */
+  /* Play a grow animation when a link becomes active or is rendered active */
+  @keyframes underline-grow {
+    from { transform: scaleX(0); opacity: 0.85; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  header nav a.active::after {
+    animation: underline-grow 620ms cubic-bezier(.2,.8,.2,1) forwards;
+  }
+
+  header nav a.active {
+    font-weight: 400; /* keep link text normal weight */
     text-decoration: none; /* don't use text-decoration underline */
   }
 
@@ -188,5 +199,26 @@
   header a.group.active {
     text-decoration: none;
     font-weight: 400; /* keep normal weight for the logo */
+  }
+
+  /* Mobile menu active link styling (visible on small screens) */
+  .mobile-menu .mobile-menu-link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.6rem;
+    transition: background-color 320ms ease, color 320ms ease, transform 220ms ease;
+  }
+
+  /* Active mobile link: green background and white text */
+  .mobile-menu .mobile-menu-link.active {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(22,163,74,0.12);
+  }
+
+  /* Hover/press affordance on mobile links */
+  .mobile-menu .mobile-menu-link:active {
+    transform: translateY(0);
   }
 }
