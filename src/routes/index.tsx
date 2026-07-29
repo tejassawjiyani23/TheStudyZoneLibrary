@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Helmet } from 'react-helmet-async';
 import { Link } from "@/lib/SimpleLink";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -47,6 +48,10 @@ const quotes = [
 function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <Helmet>
+        <title>The Study Zone Library</title>
+        <meta name="description" content="A disciplined reading library in Amravati with silent zones, cubicles and a dedicated group discussion area." />
+      </Helmet>
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-7xl px-6 pt-8 md:pt-12 lg:pt-16 pb-20 md:pb-28 lg:pb-36">

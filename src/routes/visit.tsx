@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Helmet } from 'react-helmet-async';
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -43,12 +44,17 @@ const testimonials = [
 
 function VisitPage() {
   const [currentDay, setCurrentDay] = useState<number | null>(null);
+
   useEffect(() => {
     setCurrentDay(new Date().getDay());
   }, []);
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>Visit us | The Study Zone Library</title>
+        <meta name="description" content="Address, hours and directions for The Study Zone Library on Badnera Road, Amravati. Open daily 7:30 am – 10:30 pm." />
+      </Helmet>
       <SiteHeader />
 
       {/* HERO */}

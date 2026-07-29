@@ -2,6 +2,7 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 import { HelmetProvider } from 'react-helmet-async'
+import logoUrl from '@/assets/Study_Zone_Library_Logo.png?url'
 
 // Simple path-based router to serve the three pages for deployment
 // Exports from the route files are added so pages can be rendered directly.
@@ -23,6 +24,22 @@ function App() {
     const onPop = () => setPath(window.location.pathname || '/')
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  // Ensure favicon is set for SPA clients (dev and prod) using the built asset URL
+  React.useEffect(() => {
+    try {
+      const head = document.getElementsByTagName('head')[0]
+      let link: HTMLLinkElement | null = head.querySelector("link[rel~='icon']")
+      if (!link) {
+        link = document.createElement('link')
+        link.rel = 'icon'
+        head.appendChild(link)
+      }
+      link.href = logoUrl
+    } catch (e) {
+      // ignore in non-browser environments
+    }
   }, [])
 
   const Page = routes[path] || Home
