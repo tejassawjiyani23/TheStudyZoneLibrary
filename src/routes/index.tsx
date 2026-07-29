@@ -61,7 +61,7 @@ function HomePage() {
                   A calm, organized environment for students who want to stay focused, avoid distractions, and build real momentum.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button asChild size="lg" bg-gold text-primary-foreground hover:bg-gold-soft>
+                  <Button asChild size="lg" className="bg-gold text-white hover:bg-gold-soft">
                     <Link to="/visit">Plan Your Visit</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
@@ -92,7 +92,7 @@ function HomePage() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-soft text-gold">
                     <item.icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 font-serif text-xl">{item.title}</h3>
+                  <h2 className="mt-5 font-serif text-xl">{item.title}</h2>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.copy}</p>
                 </div>
               </Reveal>

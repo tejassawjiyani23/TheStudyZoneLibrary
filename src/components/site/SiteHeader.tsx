@@ -41,7 +41,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="md:hidden">
-          <Button variant="ghost" size="icon" onClick={() => setOpen((prev) => !prev)}>
+          <Button variant="ghost" size="icon" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((prev) => !prev)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
