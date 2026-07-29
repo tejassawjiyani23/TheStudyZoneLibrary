@@ -1,5 +1,5 @@
 import { useForm, ValidationError } from '@formspree/react';
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Mail, Send } from 'lucide-react';
 
@@ -28,49 +28,20 @@ export function ContactForm() {
     phone: false,
     message: false,
   });
-
-  const popupRef = useRef<Window | null>(null);
-
-  const handleSubmitClick = () => {
-    // Open a blank tab on the click event (a user gesture). This avoids many popup blockers.
-    if (typeof window !== 'undefined') {
-      try {
-        popupRef.current = window.open('', '_blank', 'noopener,noreferrer');
-      } catch (e) {
-        // ignore
-      }
-    }
-  };
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
 
   useEffect(() => {
-    if (state.succeeded) {
-      try {
-        // If a blank tab was opened during click, navigate it to the thank-you page; otherwise open a new tab.
-        if (popupRef.current && !popupRef.current.closed) {
-          popupRef.current.location.href = '/thank-you';
-          popupRef.current = null;
-        } else if (typeof window !== 'undefined') {
-          window.open('/thank-you', '_blank', 'noopener,noreferrer');
-        }
-      } catch (e) {
-        // If popup blocked or navigation failed, ignore — user still sees inline success.
-        // eslint-disable-next-line no-console
-        console.warn('Could not open thank-you page in new tab', e);
-      }
-    }
-  }, [state.succeeded]);
+    if (!state.submitting && !state.succeeded && hasSubmitted) {
+      const hasSubmissionError = Array.isArray(state.errors) && state.errors.length > 0;
 
-  useEffect(() => {
-    // If submission completed but not succeeded, close any opened blank tab to avoid leaving an empty tab open.
-    if (!state.submitting && !state.succeeded && popupRef.current && !popupRef.current.closed) {
-      try {
-        popupRef.current.close();
-      } catch (e) {
-        // ignore
+      if (hasSubmissionError) {
+        setSubmitError('We could not send your message. Please check your details and try again.');
+      } else if (!submitError) {
+        setSubmitError('We could not send your message. Please try again.');
       }
-      popupRef.current = null;
     }
-  }, [state.submitting, state.succeeded]);
+  }, [hasSubmitted, state.errors, state.succeeded, state.submitting, submitError]);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phoneRegex = /^(?:\+91[-\s]?|0)?[6-9][0-9]{9}$/;
@@ -104,6 +75,17 @@ export function ContactForm() {
     setFieldErrors((prev) => ({ ...prev, [field]: validateField(field, field === 'name' ? name : field === 'email' ? email : field === 'phone' ? phone : message) }));
   };
 
+  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    setHasSubmitted(true);
+    setSubmitError(null);
+
+    try {
+      await handleSubmit(event);
+    } catch (error) {
+      setSubmitError('We could not send your message. Please check your details and try again.');
+    }
+  };
+
   const isFormValid = !validateField('name', name) && !validateField('email', email) && !validateField('phone', phone) && !validateField('message', message);
   const hasInteracted = Object.values(touched).some(Boolean);
   const showFormHint = hasInteracted && !isFormValid;
@@ -132,7 +114,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleFormSubmit} className="space-y-6">
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
           Name
@@ -228,9 +210,12 @@ export function ContactForm() {
         </p>
       ) : null}
 
+      {submitError ? (
+        <p className="text-sm text-red-500">{submitError}</p>
+      ) : null}
+
       <Button
         type="submit"
-        onClick={handleSubmitClick}
         disabled={!isFormValid || state.submitting}
         size="lg"
         variant="default"
