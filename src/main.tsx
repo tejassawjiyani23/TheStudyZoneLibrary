@@ -33,10 +33,16 @@ function App() {
   )
 }
 
+import { ErrorBoundary } from './components/ErrorBoundary'
+
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <HelmetProvider>
-      <App />
+      <ErrorBoundary>
+        <React.Suspense fallback={<div aria-busy="true">Loading…</div>}>
+          <App />
+        </React.Suspense>
+      </ErrorBoundary>
     </HelmetProvider>
   </React.StrictMode>
 )

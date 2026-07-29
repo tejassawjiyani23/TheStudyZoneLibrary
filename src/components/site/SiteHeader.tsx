@@ -17,7 +17,7 @@ export function SiteHeader() {
       <div className="mx-auto max-w-7xl px-6 h-18 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
           <span className="h-10 w-10 rounded-md bg-gold-soft/95 flex items-center justify-center overflow-hidden ring-1 ring-gold/40">
-            <img src={logo} alt="" className="h-8 w-8 object-contain" />
+            <img src={logo} alt="The Study Zone Library logo" width={32} height={32} className="h-8 w-8 object-contain" />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-lg text-foreground">The Study Zone</span>

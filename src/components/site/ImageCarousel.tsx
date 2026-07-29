@@ -76,6 +76,8 @@ export function ImageCarousel({
             <img
               src={src}
               alt={`${alt} — ${i + 1}`}
+              width={1600}
+              height={1000}
               className="w-full aspect-[16/10] md:aspect-[16/9] object-cover"
               loading={i === 0 ? "eager" : "lazy"}
             />

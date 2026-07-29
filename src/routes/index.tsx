@@ -65,7 +65,7 @@ function HomePage() {
                     <Link to="/visit">Plan Your Visit</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg">
-                    <Link to="/about">Learn More</Link>
+                    <Link to="/about">Learn more about the library</Link>
                   </Button>
                 </div>
                 <div className="mt-8 flex flex-col gap-2 text-sm text-muted-foreground">
@@ -78,7 +78,7 @@ function HomePage() {
             </Reveal>
             <Reveal delay={120}>
               <div className="relative">
-                <img src={hero} alt="Reading desks and study space inside The Study Zone" className="w-full rounded-[2rem] border border-border/60 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.16)]" />
+                <img src={hero} alt="Reading desks and study space inside The Study Zone" width={1600} height={1000} loading="eager" className="w-full rounded-[2rem] border border-border/60 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.16)]" />
               </div>
             </Reveal>
           </div>
@@ -104,7 +104,7 @@ function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <Reveal>
               <div className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/70 p-3 shadow-[0_12px_60px_rgba(0,0,0,0.08)]">
-                <img src={photo2} alt="A quiet study corner at The Study Zone" className="h-full min-h-[420px] w-full rounded-[1.5rem] object-cover" />
+                <img src={photo2} alt="A quiet study corner at The Study Zone" width={1600} height={900} loading="lazy" className="h-full min-h-[420px] w-full rounded-[1.5rem] object-cover" />
               </div>
             </Reveal>
             <Reveal delay={120}>
