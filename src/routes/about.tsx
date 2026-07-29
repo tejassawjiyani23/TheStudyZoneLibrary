@@ -10,6 +10,7 @@ import photo1 from "@/assets/StudyZone1.jpeg";
 import photo2 from "@/assets/StudyZone2.jpg";
 import photo3 from "@/assets/StudyZone3.jpeg";
 import photo4 from "@/assets/StudyZone4.jpeg";
+import { Helmet } from 'react-helmet-async';
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -43,6 +44,10 @@ const pillars = [
 function AboutPage() {
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>About Us | The Study Zone Library</title>
+        <meta name="description" content="Learn more about The Study Zone Library, our mission, and what we offer to students." />
+      </Helmet>
       <SiteHeader />
 
       {/* HERO */}

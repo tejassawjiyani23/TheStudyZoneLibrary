@@ -1,6 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
+import { HelmetProvider } from 'react-helmet-async'
 
 // Simple path-based router to serve the three pages for deployment
 // Exports from the route files are added so pages can be rendered directly.
@@ -30,6 +31,8 @@ function App() {
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <HelmetProvider>
+      <App />
+    </HelmetProvider>
   </React.StrictMode>
 )
