@@ -78,11 +78,7 @@ function HomePage() {
             </Reveal>
             <Reveal delay={120}>
               <div className="relative">
-                  {/* Responsive hero: provide WebP source (add StudyZone3.webp to src/assets) and responsive srcset/sizes. */}
-                  <picture>
-                    <source type="image/webp" srcSet={`${hero.replace(/\.jpeg$|\.jpg$/i, '.webp')} 1600w, ${hero.replace(/\.jpeg$|\.jpg$/i, '.webp')} 800w, ${hero.replace(/\.jpeg$|\.jpg$/i, '.webp')} 400w`} sizes="(max-width: 640px) 100vw, 50vw" />
-                    <img src={hero} alt="Reading desks and study space inside The Study Zone" width={1600} height={1000} loading="eager" srcSet={`${hero} 1600w, ${hero} 800w, ${hero} 400w`} sizes="(max-width: 640px) 100vw, 50vw" className="w-full rounded-[2rem] border border-border/60 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.16)]" />
-                  </picture>
+                  <img src={hero} alt="Reading desks and study space inside The Study Zone" width={1600} height={1000} loading="eager" className="w-full rounded-[2rem] border border-border/60 object-cover shadow-[0_30px_80px_rgba(0,0,0,0.16)]" />
                 </div>
             </Reveal>
           </div>
