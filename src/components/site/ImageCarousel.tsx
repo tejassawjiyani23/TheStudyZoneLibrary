@@ -16,6 +16,7 @@ export function ImageCarousel({
 }: ImageCarouselProps) {
   const [current, setCurrent] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const goTo = useCallback(
@@ -27,6 +28,25 @@ export function ImageCarousel({
 
   const next = useCallback(() => goTo(current + 1), [current, goTo]);
   const prev = useCallback(() => goTo(current - 1), [current, goTo]);
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    setTouchStartX(event.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX === null) return;
+
+    const endX = event.changedTouches[0].clientX;
+    const deltaX = endX - touchStartX;
+
+    if (deltaX > 50) {
+      prev();
+    } else if (deltaX < -50) {
+      next();
+    }
+
+    setTouchStartX(null);
+  };
 
   useEffect(() => {
     if (isPaused || images.length <= 1) return;
@@ -43,6 +63,8 @@ export function ImageCarousel({
       className={`group relative overflow-hidden rounded-[1.5rem] border border-border/70 bg-card/70 shadow-[0_12px_60px_rgba(0,0,0,0.08)] ${className}`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Slides track */}
       <div
