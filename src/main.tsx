@@ -5,11 +5,11 @@ import { HelmetProvider } from 'react-helmet-async'
 
 // Simple path-based router to serve the three pages for deployment
 // Exports from the route files are added so pages can be rendered directly.
-import Home from './routes/index'
-import About from './routes/about'
-import Visit from './routes/visit'
+const Home = React.lazy(() => import('./routes/index'))
+const About = React.lazy(() => import('./routes/about'))
+const Visit = React.lazy(() => import('./routes/visit'))
 
-const routes: Record<string, React.ComponentType> = {
+const routes: Record<string, React.ComponentType | React.LazyExoticComponent<any>> = {
   '/': Home,
   '/index': Home,
   '/about': About,
@@ -26,7 +26,11 @@ function App() {
   }, [])
 
   const Page = routes[path] || Home
-  return <Page />
+  return (
+    <React.Suspense fallback={<div aria-busy="true">Loading…</div>}>
+      <Page />
+    </React.Suspense>
+  )
 }
 
 createRoot(document.getElementById('root')!).render(
