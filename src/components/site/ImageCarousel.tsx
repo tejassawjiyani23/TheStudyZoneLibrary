@@ -83,15 +83,16 @@ export function ImageCarousel({
 
       {/* Dot indicators */}
       {images.length > 1 && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 backdrop-blur-sm">
           {images.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
-              className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              aria-current={i === current}
+              className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 i === current
                   ? "w-6 bg-gold"
-                  : "w-2 bg-background/60 hover:bg-background/80"
+                  : "w-2.5 bg-white/70 hover:bg-white"
               }`}
               aria-label={`Go to image ${i + 1}`}
             />
