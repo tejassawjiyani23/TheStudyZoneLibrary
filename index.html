@@ -1,13 +1,64 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-MM3DWK6V');</script>
-    <!-- End Google Tag Manager -->
+    <!-- Lazy-load Google Tag Manager: wait for user interaction or idle time before injecting GTM script -->
+    <script>
+      (function () {
+        // Initialize dataLayer immediately so events can be queued before GTM loads
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js:queued' });
+
+        var gtmLoaded = false;
+        function injectGTM() {
+          if (gtmLoaded) return;
+          gtmLoaded = true;
+          var j = document.createElement('script');
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MM3DWK6V';
+          var f = document.getElementsByTagName('script')[0];
+          f.parentNode.insertBefore(j, f);
+        }
+
+        // Listen for first user interactions
+        var onFirstInteraction = function () {
+          removeListeners();
+          injectGTM();
+        };
+        var removeListeners = function () {
+          window.removeEventListener('scroll', onFirstInteraction, true);
+          window.removeEventListener('mousemove', onFirstInteraction, true);
+          window.removeEventListener('touchstart', onFirstInteraction, true);
+          window.removeEventListener('keydown', onFirstInteraction, true);
+        };
+
+        window.addEventListener('scroll', onFirstInteraction, { passive: true, capture: true });
+        window.addEventListener('mousemove', onFirstInteraction, { passive: true, capture: true });
+        window.addEventListener('touchstart', onFirstInteraction, { passive: true, capture: true });
+        window.addEventListener('keydown', onFirstInteraction, { passive: true, capture: true });
+
+        // Also attempt to load when the browser is idle (good for non-interactive visits)
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function () {
+            // Slight delay so interactive handlers get priority
+            setTimeout(function () {
+              injectGTM();
+              removeListeners();
+            }, 2000);
+          }, { timeout: 2000 });
+        } else {
+          // Fallback: load after short timeout
+          setTimeout(function () {
+            injectGTM();
+            removeListeners();
+          }, 5000);
+        }
+      })();
+    </script>
+    <!-- End Lazy GTM -->
+
+    <!-- Preload main hero image to improve LCP (replace with your WebP hashed path in production) -->
+    <link rel="preload" as="image" href="/assets/StudyZone3.jpeg" fetchpriority="high">
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Study Zone Library</title>

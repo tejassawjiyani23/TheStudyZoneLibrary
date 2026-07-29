@@ -73,14 +73,19 @@ export function ImageCarousel({
       >
         {images.map((src, i) => (
           <div key={i} className="min-w-0 w-full shrink-0 grow-0">
-            <img
-              src={src}
-              alt={`${alt} — ${i + 1}`}
-              width={1600}
-              height={1000}
-              className="w-full aspect-[16/10] md:aspect-[16/9] object-cover"
-              loading={i === 0 ? "eager" : "lazy"}
-            />
+            <picture>
+              <source type="image/webp" srcSet={`${src.replace(/\.jpeg$|\.jpg$/i, '.webp')} 1600w, ${src.replace(/\.jpeg$|\.jpg$/i, '.webp')} 800w, ${src.replace(/\.jpeg$|\.jpg$/i, '.webp')} 400w`} sizes="(max-width: 640px) 100vw, 50vw" />
+              <img
+                src={src}
+                alt={`${alt} — ${i + 1}`}
+                width={1600}
+                height={1000}
+                className="w-full aspect-[16/10] md:aspect-[16/9] object-cover"
+                loading={i === 0 ? "eager" : "lazy"}
+                srcSet={`${src} 1600w, ${src} 800w, ${src} 400w`}
+                sizes="(max-width: 640px) 100vw, 50vw"
+              />
+            </picture>
           </div>
         ))}
       </div>
