@@ -1,9 +1,25 @@
 import { useForm, ValidationError } from '@formspree/react';
+import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Mail, Phone, Send } from 'lucide-react';
 
 export function ContactForm() {
   const [state, handleSubmit] = useForm('xgogrqbo');
+
+  useEffect(() => {
+    if (state.succeeded) {
+      try {
+        // Open the thank you page in a new tab/window. Use relative path so it works on the same site.
+        if (typeof window !== 'undefined') {
+          window.open('/thank-you', '_blank', 'noopener,noreferrer');
+        }
+      } catch (e) {
+        // If popup blocked, ignore silently — user still sees the inline success message.
+        // eslint-disable-next-line no-console
+        console.warn('Could not open thank-you page in new tab', e);
+      }
+    }
+  }, [state.succeeded]);
 
   if (state.succeeded) {
     return (
