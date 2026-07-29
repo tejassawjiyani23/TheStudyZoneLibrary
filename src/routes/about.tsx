@@ -15,7 +15,7 @@ import { Helmet } from 'react-helmet-async';
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About us" },
+      { title: "About us | The Study Zone Library" },
       { name: "description", content: "The philosophy behind The Study Zone Library: a quiet, disciplined reading library designed for serious students in Amravati." },
       { property: "og:title", content: "About — The Study Zone Library, Amravati" },
       { property: "og:description", content: "Quiet by design, disciplined by intention. Meet the reading library rated 5.0 by its members." },

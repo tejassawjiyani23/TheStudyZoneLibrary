@@ -14,7 +14,7 @@ const MAPS_URL = "https://maps.app.goo.gl/pyZQw9YWaBreDnDaA";
 export const Route = createFileRoute("/visit")({
   head: () => ({
     meta: [
-      { title: "Visit Us" },
+      { title: "Visit us | The Study Zone Library" },
       { name: "description", content: "Address, hours and directions for The Study Zone Library on Badnera Road, Amravati. Open daily 7:30 am – 10:30 pm." },
       { property: "og:title", content: "Visit Us — The Study Zone Library, Amravati" },
       { property: "og:description", content: "Badnera Rd, behind Durga Motors, Amravati. Open daily 7:30 am – 10:30 pm. Call 094221 55232." },

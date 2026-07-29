@@ -12,7 +12,7 @@ import photo2 from "@/assets/StudyZone2.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Study Zone Library — A Quiet Place to Focus in Amravati" },
+      { title: "The Study Zone Library" },
       { name: "description", content: "A disciplined reading library in Amravati with silent zones, cubicles and a dedicated group discussion area. Rated 5.0 by members." },
       { property: "og:title", content: "The Study Zone Library — A Quiet Place to Focus in Amravati" },
       { property: "og:description", content: "Silent zones, organized cubicles, and a calm environment designed for people serious about studying." },
