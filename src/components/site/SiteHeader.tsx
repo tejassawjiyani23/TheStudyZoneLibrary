@@ -1,6 +1,6 @@
 import { Link } from "@/lib/SimpleLink";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/Study_Zone_Library_Logo.png";
+import logo from "@/assets/Study_Zone_Library_Logo.webp";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 

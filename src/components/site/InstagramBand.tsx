@@ -2,10 +2,10 @@ import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { INSTAGRAM_URL } from "./SiteFooter";
 import { ImageCarousel } from "./ImageCarousel";
-import sz1 from "@/assets/StudyZone1.jpeg";
-import sz2 from "@/assets/StudyZone2.jpg";
-import sz3 from "@/assets/StudyZone3.jpeg";
-import sz4 from "@/assets/StudyZone4.jpeg";
+import sz1 from "@/assets/StudyZone1.webp";
+import sz2 from "@/assets/StudyZone2.webp";
+import sz3 from "@/assets/StudyZone3.webp";
+import sz4 from "@/assets/StudyZone4.webp";
 import { Reveal } from "./Reveal";
 
 export function InstagramBand({ compact = false }: { compact?: boolean }) {

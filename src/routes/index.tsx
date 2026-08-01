@@ -7,8 +7,8 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { InstagramBand } from "@/components/site/InstagramBand";
 import { Star, VolumeX, Users2, LayoutGrid, Leaf, MapPin, Wifi, Thermometer, Droplet, Shield, Clock, ArrowRight, Quote } from "lucide-react";
-import hero from "@/assets/StudyZone3.jpeg";
-import photo2 from "@/assets/StudyZone2.jpg";
+import hero from "@/assets/StudyZone3.webp";
+import photo2 from "@/assets/StudyZone2.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({

@@ -6,10 +6,10 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { ImageCarousel } from "@/components/site/ImageCarousel";
 import { Star, VolumeX, Users2, LayoutGrid, Leaf, Wifi, Thermometer, Droplet, Shield, MapPin, ArrowRight, ExternalLink } from "lucide-react";
-import photo1 from "@/assets/StudyZone1.jpeg";
-import photo2 from "@/assets/StudyZone2.jpg";
-import photo3 from "@/assets/StudyZone3.jpeg";
-import photo4 from "@/assets/StudyZone4.jpeg";
+import photo1 from "@/assets/StudyZone1.webp";
+import photo2 from "@/assets/StudyZone2.webp";
+import photo3 from "@/assets/StudyZone3.webp";
+import photo4 from "@/assets/StudyZone4.webp";
 import { Helmet } from 'react-helmet-async';
 
 export const Route = createFileRoute("/about")({

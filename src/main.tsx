@@ -2,7 +2,7 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 import { HelmetProvider } from 'react-helmet-async'
-import logoUrl from '@/assets/Study_Zone_Library_Logo.png?url'
+import logoUrl from '@/assets/Study_Zone_Library_Logo.webp?url'
 
 // Simple path-based router to serve the three pages for deployment
 // Exports from the route files are added so pages can be rendered directly.
