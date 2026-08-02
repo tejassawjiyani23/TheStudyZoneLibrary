@@ -28,6 +28,27 @@ export const Route = createFileRoute("/about")({
 
 const STATIC_RATING = 5.0;
 const STATIC_REVIEW_COUNT = 27;
+const siteUrl = "https://thestudyzonelibrary.onrender.com";
+const ogImageUrl = `${siteUrl}/og-image.webp`;
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Library",
+  name: "The Study Zone Library",
+  image: ogImageUrl,
+  url: siteUrl,
+  telephone: "+91 94221 55232",
+  description: "Disciplined reading library and silent study room in Amravati with private study cubicles, discussion area, AC, Wi‑Fi, CCTV, and parking.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Badnera Road, behind Durga Motors, Sharda Vihar",
+    addressLocality: "Amravati",
+    addressRegion: "Maharashtra",
+    postalCode: "444605",
+    addressCountry: "IN",
+  },
+  areaServed: "Amravati",
+};
 
 const pillars = [
   { icon: VolumeX, title: "Silence as a service", copy: "The silent zone is treated as sacred. Phones on silent, headphones optional, ambient chatter kept to zero — because the deepest work happens when nothing is competing for your attention." },
@@ -45,8 +66,17 @@ function AboutPage() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>About Us | The Study Zone Library</title>
-        <meta name="description" content="Learn more about The Study Zone Library, our mission, and what we offer to students." />
+        <title>Disciplined Reading Library in Amravati | The Study Zone Library</title>
+        <meta name="description" content="Disciplined reading library and silent study room in Amravati with private study cubicles, discussion areas, Wi‑Fi, AC, and a secure study environment for students." />
+        <link rel="canonical" href={`${siteUrl}/about`} />
+        <meta property="og:title" content="Disciplined Reading Library in Amravati | The Study Zone Library" />
+        <meta property="og:description" content="Disciplined reading library and silent study room in Amravati with private study cubicles, discussion areas, Wi‑Fi, AC, and a secure study environment for students." />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:url" content={`${siteUrl}/about`} />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">
+          {JSON.stringify(localBusinessSchema)}
+        </script>
       </Helmet>
       <SiteHeader />
 
@@ -59,15 +89,13 @@ function AboutPage() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mt-4 font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.02] text-balance">
-                Built for people who <span className="text-gold italic">study seriously.</span>
+                A disciplined reading library for serious study in Amravati.
               </h1>
             </Reveal>
           </div>
           <Reveal delay={180} className="md:col-span-5">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              The Study Zone Library is a reading library in Amravati with a
-              simple philosophy: create a space so quiet, so organized and so
-              consistent that the only thing left for you to do is the work.
+             The Study Zone Library is a quiet study room in Amravati built for students who want a distraction-free study environment, trusted privacy, and a space that supports focused reading, deep prep, and consistent effort.
             </p>
           </Reveal>
         </div>

@@ -26,6 +26,29 @@ export const Route = createFileRoute("/")({
 
 const STATIC_RATING = 5.0;
 const STATIC_REVIEW_COUNT = 27;
+const siteUrl = "https://thestudyzonelibrary.onrender.com";
+const ogImageUrl = `${siteUrl}/og-image.webp`;
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "The Study Zone Library",
+  image: ogImageUrl,
+  url: siteUrl,
+  telephone: "+91 94221 55232",
+  description: "Study room in Amravati and disciplined reading library with silent zones, private study cubicles, Wi‑Fi, AC, CCTV, parking, and a discussion area.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Badnera Road, behind Durga Motors, Sharda Vihar",
+    addressLocality: "Amravati",
+    addressRegion: "Maharashtra",
+    postalCode: "444605",
+    addressCountry: "IN",
+  },
+  areaServed: "Amravati",
+  openingHours: "Mo-Su 07:30-22:30",
+  sameAs: ["https://maps.app.goo.gl/pyZQw9YWaBreDnDaA"],
+};
 
 const facilities = [
   { icon: VolumeX, title: "Silent Zone", copy: "A hushed floor where the only sound is the turn of a page — engineered for deep, uninterrupted focus." },
@@ -49,8 +72,18 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>The Study Zone Library</title>
-        <meta name="description" content="A disciplined reading library in Amravati with silent zones, cubicles and a dedicated group discussion area." />
+        <title>Study Room in Amravati | The Study Zone Library</title>
+        <meta name="description" content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
+        <link rel="canonical" href={`${siteUrl}/`} />
+        <meta property="og:title" content="Study Room in Amravati | The Study Zone Library" />
+        <meta property="og:description" content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:url" content={`${siteUrl}/`} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+          {JSON.stringify(localBusinessSchema)}
+        </script>
       </Helmet>
       <SiteHeader />
       <main>
@@ -60,10 +93,10 @@ function HomePage() {
               <div className="max-w-2xl">
                 <p className="text-sm uppercase tracking-[0.35em] text-gold">A disciplined reading library</p>
                 <h1 className="mt-4 font-serif text-4xl md:text-6xl lg:text-7xl leading-tight text-balance">
-                  The quietest place to study in Amravati.
+                  Study room in Amravati for focused learning.
                 </h1>
                 <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                  A calm, organized environment for students who want to stay focused, avoid distractions, and build real momentum.
+                  The Study Zone Library is a quiet study room in Amravati created for students who want a distraction-free study environment, private cubicles, and a disciplined reading library atmosphere that supports real momentum.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button asChild size="lg" bg-gold text-white hover:bg-gold-soft>

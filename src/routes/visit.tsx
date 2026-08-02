@@ -26,6 +26,29 @@ export const Route = createFileRoute("/visit")({
   component: VisitPage,
 });
 
+const siteUrl = "https://thestudyzonelibrary.onrender.com";
+const ogImageUrl = `${siteUrl}/og-image.webp`;
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "The Study Zone Library",
+  image: ogImageUrl,
+  url: siteUrl,
+  telephone: "+91 94221 55232",
+  description: "Reading library near Badnera Road, Amravati with quiet study rooms, private cubicles, Wi‑Fi, CCTV, parking, and daily opening hours.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Badnera Road, behind Durga Motors, Sharda Vihar",
+    addressLocality: "Amravati",
+    addressRegion: "Maharashtra",
+    postalCode: "444605",
+    addressCountry: "IN",
+  },
+  areaServed: "Amravati",
+  openingHours: "Mo-Su 07:30-22:30",
+};
+
 const hours = [
   ["Sunday", "7:30 am – 10:30 pm"],
   ["Monday", "7:30 am – 10:30 pm"],
@@ -52,8 +75,17 @@ function VisitPage() {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Visit us | The Study Zone Library</title>
-        <meta name="description" content="Address, hours and directions for The Study Zone Library on Badnera Road, Amravati. Open daily 7:30 am – 10:30 pm." />
+        <title>Reading Library near Badnera Road, Amravati | The Study Zone Library</title>
+        <meta name="description" content="Reading library near Badnera Road, Amravati with a quiet study room, private cubicles, free Wi‑Fi, AC, CCTV, parking, and open hours from 7:30 am to 10:30 pm." />
+        <link rel="canonical" href={`${siteUrl}/visit`} />
+        <meta property="og:title" content="Reading Library near Badnera Road, Amravati | The Study Zone Library" />
+        <meta property="og:description" content="Reading library near Badnera Road, Amravati with a quiet study room, private cubicles, free Wi‑Fi, AC, CCTV, parking, and open hours from 7:30 am to 10:30 pm." />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:url" content={`${siteUrl}/visit`} />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">
+          {JSON.stringify(localBusinessSchema)}
+        </script>
       </Helmet>
       <SiteHeader />
 
@@ -66,13 +98,12 @@ function VisitPage() {
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mt-4 font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.02] text-balance">
-                Find your <span className="text-gold italic">seat.</span>
+                Study zone in Sharda Vihar, Amravati
               </h1>
             </Reveal>
             <Reveal delay={180}>
               <p className="mt-6 max-w-xl text-lg text-muted-foreground leading-relaxed">
-                Walk in, look around, pick a cubicle. We're right on Badnera
-                Road, behind Durga Motors — open every day of the week.
+                Walk in, look around, and pick a private study cubicle. We are a quiet study room and reading library near Badnera Road, behind Durga Motors, open every day of the week for serious learners.
               </p>
             </Reveal>
             <Reveal delay={260}>
