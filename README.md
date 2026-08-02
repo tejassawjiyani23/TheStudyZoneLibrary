@@ -24,7 +24,9 @@ The website serves as the digital front door for **The Study Zone Library**, des
 - **Interactive Contact & Location:** Direct integration with WhatsApp, Instagram, phone calls, and physical address details (Badnera Rd, Sharda Vihar, Amravati).
 - **Responsive Design:** Fully optimized for mobile phones, tablets, and desktop displays.
 
-## Tech Stack
+---
+
+## 🛠️ Tech Stack
 
 - React
 - TypeScript
@@ -33,23 +35,28 @@ The website serves as the digital front door for **The Study Zone Library**, des
 - Lucide React
 - React Helmet Async
 
-## Brand Focus
+---
+
+## 🎯 Brand Focus
 
 The website is built to reflect a calm, disciplined, and premium study culture. It emphasizes:
 
-- quiet study environments
-- a serious academic atmosphere
-- comfort and convenience for students
-- a strong local presence in Amravati
+- Quiet study environments
+- A serious academic atmosphere
+- Comfort and convenience for students
+- A strong local presence in Amravati
 
-# 📍 Contact & Location
-Address: Badnera Rd, behind Durga Motors, Sharda Vihar, Amravati, Maharashtra 444605
+---
 
-Phone: +91 94221 55232
+## 📍 Contact & Location
 
-Timings: Open Daily · 7:30 AM – 10:30 PM
+- **Address:** Badnera Rd, behind Durga Motors, Sharda Vihar, Amravati, Maharashtra 444605
+- **Phone:** +91 94221 55232
+- **Timings:** Open Daily · 7:30 AM – 10:30 PM
+- **Live Website:** [thestudyzonelibrary.onrender.com](https://thestudyzonelibrary.onrender.com)
 
-Live Website: thestudyzonelibrary.onrender.com
+---
 
-# 📄 License
-This project is developed for The Study Zone Library. All rights reserved © 2026.
+## 📄 License
+
+This project is developed for **The Study Zone Library**. All rights reserved © 2026.
