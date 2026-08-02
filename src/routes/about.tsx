@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { ImageCarousel } from "@/components/site/ImageCarousel";
+import { GoogleAdBanner } from "@/components/site/GoogleAdBanner";
 import { Star, VolumeX, Users2, LayoutGrid, Leaf, Wifi, Thermometer, Droplet, Shield, MapPin, ArrowRight, ExternalLink } from "lucide-react";
 import photo1 from "@/assets/StudyZone1.webp";
 import photo2 from "@/assets/StudyZone2.webp";
@@ -137,6 +138,8 @@ function AboutPage() {
           ))}
         </div>
       </section>
+
+      <GoogleAdBanner />
 
       {/* TRUST */}
       <section className="mx-auto max-w-7xl px-6 pb-12 md:pb-16">
