@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { InstagramBand } from "@/components/site/InstagramBand";
-import { GoogleAdBanner } from "@/components/site/GoogleAdBanner";
 import { Star, VolumeX, Users2, LayoutGrid, Leaf, MapPin, Wifi, Thermometer, Droplet, Shield, Clock, ArrowRight, Quote } from "lucide-react";
 import hero from "@/assets/StudyZone3.webp";
 import photo2 from "@/assets/StudyZone2.webp";
@@ -138,8 +137,6 @@ function HomePage() {
             ))}
           </div>
         </section>
-
-        <GoogleAdBanner />
 
         <section className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
