@@ -42,6 +42,19 @@ function App() {
     }
   }, [])
 
+  React.useEffect(() => {
+    const scriptUrl = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9855175356359761'
+    const existing = document.querySelector(`script[src="${scriptUrl}"]`)
+
+    if (!existing) {
+      const script = document.createElement('script')
+      script.async = true
+      script.src = scriptUrl
+      script.crossOrigin = 'anonymous'
+      document.head.appendChild(script)
+    }
+  }, [])
+
   const Page = routes[path] || Home
   return (
     <React.Suspense fallback={<div aria-busy="true">Loading…</div>}>
