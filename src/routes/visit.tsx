@@ -6,7 +6,6 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { InstagramBand } from "@/components/site/InstagramBand";
-import { GoogleAdBanner } from "@/components/site/GoogleAdBanner";
 import { OpeningStatus } from "@/components/site/OpeningStatus";
 import { ContactForm } from "@/components/site/ContactForm";
 import { MapPin, Phone, Clock, ArrowRight, Navigation, Quote, CheckCircle2 } from "lucide-react";
@@ -214,8 +213,6 @@ function VisitPage() {
           </Reveal>
         </div>
       </section>
-
-      <GoogleAdBanner />
 
       {/* REVIEWS RECAP */}
       <section className="mx-auto max-w-7xl px-6 pb-4 pt-16 md:pt-20">
