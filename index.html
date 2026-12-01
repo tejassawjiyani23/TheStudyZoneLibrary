@@ -1,91 +1,96 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <!-- Lazy-load Google Tag Manager: wait for user interaction or idle time before injecting GTM script -->
-    <script>
-      (function () {
-        // Initialize dataLayer immediately so events can be queued before GTM loads
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js:queued' });
 
-        var gtmLoaded = false;
-        function injectGTM() {
-          if (gtmLoaded) return;
-          gtmLoaded = true;
-          var j = document.createElement('script');
-          j.async = true;
-          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MM3DWK6V';
-          var f = document.getElementsByTagName('script')[0];
-          f.parentNode.insertBefore(j, f);
-        }
+<head>
+  <!-- Lazy-load Google Tag Manager: wait for user interaction or idle time before injecting GTM script -->
+  <script>
+    (function () {
+      // Initialize dataLayer immediately so events can be queued before GTM loads
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js:queued' });
 
-        // Listen for first user interactions
-        var onFirstInteraction = function () {
-          removeListeners();
-          injectGTM();
-        };
-        var removeListeners = function () {
-          window.removeEventListener('scroll', onFirstInteraction, true);
-          window.removeEventListener('mousemove', onFirstInteraction, true);
-          window.removeEventListener('touchstart', onFirstInteraction, true);
-          window.removeEventListener('keydown', onFirstInteraction, true);
-        };
+      var gtmLoaded = false;
+      function injectGTM() {
+        if (gtmLoaded) return;
+        gtmLoaded = true;
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MM3DWK6V';
+        var f = document.getElementsByTagName('script')[0];
+        f.parentNode.insertBefore(j, f);
+      }
 
-        window.addEventListener('scroll', onFirstInteraction, { passive: true, capture: true });
-        window.addEventListener('mousemove', onFirstInteraction, { passive: true, capture: true });
-        window.addEventListener('touchstart', onFirstInteraction, { passive: true, capture: true });
-        window.addEventListener('keydown', onFirstInteraction, { passive: true, capture: true });
+      // Listen for first user interactions
+      var onFirstInteraction = function () {
+        removeListeners();
+        injectGTM();
+      };
+      var removeListeners = function () {
+        window.removeEventListener('scroll', onFirstInteraction, true);
+        window.removeEventListener('mousemove', onFirstInteraction, true);
+        window.removeEventListener('touchstart', onFirstInteraction, true);
+        window.removeEventListener('keydown', onFirstInteraction, true);
+      };
 
-        // Also attempt to load when the browser is idle (good for non-interactive visits)
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(function () {
-            // Slight delay so interactive handlers get priority
-            setTimeout(function () {
-              injectGTM();
-              removeListeners();
-            }, 2000);
-          }, { timeout: 2000 });
-        } else {
-          // Fallback: load after short timeout
+      window.addEventListener('scroll', onFirstInteraction, { passive: true, capture: true });
+      window.addEventListener('mousemove', onFirstInteraction, { passive: true, capture: true });
+      window.addEventListener('touchstart', onFirstInteraction, { passive: true, capture: true });
+      window.addEventListener('keydown', onFirstInteraction, { passive: true, capture: true });
+
+      // Also attempt to load when the browser is idle (good for non-interactive visits)
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function () {
+          // Slight delay so interactive handlers get priority
           setTimeout(function () {
             injectGTM();
             removeListeners();
-          }, 5000);
-        }
-      })();
-    </script>
-    <!-- End Lazy GTM -->
+          }, 2000);
+        }, { timeout: 2000 });
+      } else {
+        // Fallback: load after short timeout
+        setTimeout(function () {
+          injectGTM();
+          removeListeners();
+        }, 5000);
+      }
+    })();
+  </script>
+  <!-- End Lazy GTM -->
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
-    <meta name="theme-color" content="#0f172a" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Study Room in Amravati | The Study Zone Library" />
-    <meta property="og:description" content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
-    <meta property="og:image" content="https://thestudyzonelibrary.onrender.com/og-image.webp" />
-    <meta property="og:url" content="https://thestudyzonelibrary.onrender.com/" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Study Room in Amravati | The Study Zone Library" />
-    <meta name="twitter:description" content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
-    <meta name="twitter:image" content="https://thestudyzonelibrary.onrender.com/og-image.webp" />
-    <link rel="canonical" href="https://thestudyzonelibrary.onrender.com/" />
-    <title>Study Room in Amravati | The Study Zone Library</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MNLWTZ26Q2"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);} 
-      gtag('js', new Date());
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Study Room in Amravati | The Study Zone Library" />
+  <meta property="og:description"
+    content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
+  <meta property="og:image" content="https://thestudyzonelibrary.onrender.com/og-image.webp" />
+  <meta property="og:url" content="https://thestudyzonelibrary.onrender.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Study Room in Amravati | The Study Zone Library" />
+  <meta name="twitter:description"
+    content="Quiet study room and reading library in Amravati with private cubicles, silent zones, Wi‑Fi, AC, CCTV, and parking near Badnera Road." />
+  <meta name="twitter:image" content="https://thestudyzonelibrary.onrender.com/og-image.webp" />
+  <link rel="canonical" href="https://thestudyzonelibrary.onrender.com/" />
+  <title>Study Room in Amravati | The Study Zone Library</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-SZG31DHQYB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+  <script type="module" src="/src/main.tsx"></script>
+</head>
 
-      gtag('config', 'G-MNLWTZ26Q2');
-    </script>
-    <script type="module" src="/src/main.tsx"></script>
-  </head>
-  <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MM3DWK6V" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
-  </body>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MM3DWK6V" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <div id="root"></div>
+</body>
+
 </html>
